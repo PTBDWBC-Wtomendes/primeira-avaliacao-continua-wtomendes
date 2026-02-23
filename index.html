@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Simple HTML Page</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text: #111827;
+            --accent: #2563eb;
+        }
+        html,body { height:100%; margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:var(--text); }
+        header { background: linear-gradient(90deg, rgba(37,99,235,0.1), rgba(37,99,235,0.02)); padding:1rem; border-bottom:1px solid #e6eefb; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+        h1 { margin:0 0 .25rem 0; font-size:1.5rem; }
+        p.lead { margin:0 0 1rem 0; color:#374151; }
+        nav a { margin-right: .75rem; color:var(--accent); text-decoration:none; }
+        main { background:#fbfdff; border:1px solid #eef2ff; padding:1rem; border-radius:6px; }
+        footer { margin-top:1.5rem; font-size:.9rem; color:#6b7280; text-align:center; }
+        button { background:var(--accent); color:white; border:0; padding:.5rem .75rem; border-radius:6px; cursor:pointer; }
+        pre { background:#0f172a; color:#e6eefb; padding:.75rem; border-radius:6px; overflow:auto; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Simple HTML Page</h1>
+            <nav>
+                <a href="#about">About</a>
+                <a href="#example">Example</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <main>
+            <section id="about">
+                <h2>About</h2>
+                <p class="lead">This is a minimal, responsive HTML template you can use as a starting point.</p>
+                <p>It includes semantic structure, a small stylesheet, and a tiny script below demonstrating interactivity.</p>
+            </section>
+
+            <section id="example" style="margin-top:1rem;">
+                <h2>Example: show greeting</h2>
+                <p id="greeting">Click the button to see a greeting with the current time.</p>
+                <button id="greetBtn">Show greeting</button>
+                <h3 style="margin-top:1rem">Sample code</h3>
+                <pre>&lt;button id="greetBtn"&gt;Show greeting&lt;/button&gt;</pre>
+            </section>
+        </main>
+
+        <footer>
+            <p id="copyright">Simple page • <span id="year"></span></p>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        document.getElementById('greetBtn').addEventListener('click', function () {
+            const t = new Date();
+            const time = t.toLocaleTimeString();
+            document.getElementById('greeting').textContent = 'Hello — current time is ' + time + '.';
+        });
+    </script>
+</body>
+</html>
